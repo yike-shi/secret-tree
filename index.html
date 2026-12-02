@@ -42,23 +42,25 @@ button{font-family:inherit}
 [hidden]{display:none!important}
 
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 20px 90px}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
 
 /* ---------- Header ---------- */
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.title{font-weight:700;font-size:clamp(32px,9vw,44px);line-height:1.04;margin:10px 0 0;color:#4a4a55;letter-spacing:-.5px;word-break:break-word}
+.title{font-weight:700;font-size:clamp(30px,8.4vw,42px);line-height:1.04;margin:6px 0 0;color:#4a4a55;letter-spacing:-.5px;word-break:break-word}
 .title b{color:var(--ink);font-weight:700}
-.kicker{font-weight:600;font-size:14px;color:var(--ink);opacity:.8;letter-spacing:.5px;margin-top:8px}
-.sub{font-size:16px;line-height:1.45;margin:10px 0 0;max-width:360px}
-.icon-btn{flex:none;width:46px;height:46px;border-radius:15px;border:0;background:rgba(255,255,255,.55);display:grid;place-items:center;cursor:pointer;color:var(--ink);margin-top:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kicker{font-weight:600;font-size:14px;color:var(--ink);opacity:.8;letter-spacing:.5px;margin-top:4px}
+.top.home{align-items:center}
+.sub{font-size:15px;line-height:1.4;margin:6px 0 0;max-width:360px}
+.icon-btn{flex:none;width:46px;height:46px;border-radius:15px;border:0;background:rgba(255,255,255,.55);display:grid;place-items:center;cursor:pointer;color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .pill{background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:14px;padding:8px 14px;font-weight:600;font-size:15px;color:var(--ink2);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 .pill b{color:var(--ink)}
 .demo-note{display:flex;align-items:center;gap:8px;font-size:12.5px;background:rgba(255,248,220,.85);color:#7a6230;border-radius:12px;padding:7px 10px;margin-bottom:6px}
-.demo-note button{margin-left:auto;border:0;background:none;color:inherit;font-size:16px;cursor:pointer}
+.demo-note .demo-open{margin-left:auto;border:0;border-radius:10px;background:rgba(255,255,255,.8);color:inherit;font:600 12.5px var(--font);padding:5px 10px;cursor:pointer}
+.demo-note .demo-x{border:0;background:none;color:inherit;font-size:16px;cursor:pointer;padding:0 2px}
 
 /* ---------- Stage / tree ---------- */
-.stage{position:relative;margin:8px auto 0;width:100%;max-width:330px;aspect-ratio:748/1312}
+.stage{position:relative;margin:6px auto 0;height:420px;aspect-ratio:748/1312;max-width:100%}
 .stage .tree{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;
   filter:drop-shadow(0 12px 20px rgba(40,50,90,.12));animation:treeIn .6s ease both}
 @keyframes treeIn{from{opacity:0;transform:scale(.97)}}
@@ -90,21 +92,22 @@ body.placing .pg-arrow{visibility:hidden}
 @keyframes swapIn{from{opacity:0}}
 
 /* ---------- Buttons / forms ---------- */
-.cta{display:block;width:100%;border:0;border-radius:20px;padding:16px 20px;font:600 18px var(--font);color:#fff;background:var(--accent);
-  box-shadow:0 5px 0 rgba(0,0,0,.09),0 12px 26px -10px var(--accent);cursor:pointer;margin-top:16px;transition:transform .12s}
+.cta{display:block;width:100%;border:0;border-radius:20px;padding:14px 20px;font:600 17px var(--font);color:#fff;background:var(--accent);
+  box-shadow:0 5px 0 rgba(0,0,0,.09),0 12px 26px -10px var(--accent);cursor:pointer;margin-top:12px;transition:transform .12s}
 .cta:active{transform:translateY(2px) scale(.99)}
 .cta:disabled{opacity:.6}
-.cta.ghost{background:rgba(255,255,255,.65);color:var(--ink);box-shadow:none;margin-top:10px}
-.card{background:rgba(255,255,255,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:26px;padding:18px 18px 20px;margin-top:10px;box-shadow:0 10px 30px -18px rgba(40,40,80,.4)}
-label.lb{display:block;font-weight:600;font-size:14px;color:var(--ink2);margin:14px 0 7px}
+.cta.ghost{background:rgba(255,255,255,.65);color:var(--ink);box-shadow:none;margin-top:8px;padding:12px 20px}
+.card{background:rgba(255,255,255,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:24px;padding:14px 14px 16px;margin-top:8px;box-shadow:0 10px 30px -18px rgba(40,40,80,.4)}
+label.lb{display:block;font-weight:600;font-size:14px;color:var(--ink2);margin:12px 0 6px}
 label.lb:first-child{margin-top:0}
 .in{width:100%;border:2px solid var(--soft);border-radius:16px;padding:12px 14px;font:500 16px var(--font);color:#3d3a44;background:#fff;outline:none;transition:border-color .2s}
 .in:focus{border-color:var(--accent)}
 textarea.in{resize:none;min-height:120px;line-height:1.4}
 .count{text-align:right;font-size:12px;opacity:.6;margin-top:4px}
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.sw{border:2px solid transparent;background:#fff;border-radius:16px;padding:10px 4px 8px;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .15s,border-color .15s}
-.sw img{width:34px;height:60px;object-fit:contain}
+.sw{border:2px solid transparent;background:#fff;border-radius:14px;padding:6px 2px 5px;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .15s,border-color .15s}
+.sw img{width:26px;height:44px;object-fit:contain;display:block}
+#pickName{color:var(--ink)}
 .sw.sel{border-color:var(--accent);transform:translateY(-2px)}
 .card-prev{display:block;width:62%;margin:12px auto 4px;border-radius:16px;box-shadow:0 12px 30px -14px rgba(40,40,80,.45)}
 .foot{text-align:center;font-size:13px;opacity:.65;margin-top:18px}
@@ -187,12 +190,12 @@ body.placing #treeStage{touch-action:none}
 #toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:60;background:rgba(255,255,255,.95);color:#3d3a44;
   border-radius:16px;padding:11px 16px;font-weight:500;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#musicBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;width:50px;height:50px;border-radius:50%;border:0;
-  background:rgba(255,255,255,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:22px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
-#musicBtn.on{animation:spin 6s linear infinite}
-#demoBtn{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;border:0;border-radius:999px;padding:12px 16px;
-  font:600 14px var(--font);color:var(--ink);background:rgba(255,248,220,.95);box-shadow:0 6px 18px -8px rgba(0,0,0,.35);cursor:pointer}
-body.placing #demoBtn{visibility:hidden}
+.hdr-btns{display:flex;gap:8px;flex:none;margin-top:6px}
+#musicBtn{flex:none;width:46px;height:46px;border-radius:15px;border:0;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:20px;cursor:pointer;display:grid;place-items:center}
+.top.home #musicBtn{width:40px;height:40px;border-radius:13px;font-size:18px}
+#musicBtn.on{background:rgba(255,255,255,.85)}
+
 .demo-group{font:600 13px var(--font);color:var(--ink2);opacity:.75;margin:16px 0 6px;text-transform:none}
 .demo-state{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
 .demo-state span{font-size:12.5px;background:var(--soft);border-radius:10px;padding:5px 9px;color:var(--ink)}
@@ -200,7 +203,7 @@ body.placing #demoBtn{visibility:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 .fx{position:fixed;z-index:70;pointer-events:none;font-size:16px;line-height:1}
 .loading{text-align:center;margin-top:40vh;font-weight:600;color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.orn,.stage .tree,#musicBtn.on{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.orn,.stage .tree{animation:none!important}}
 </style>
 </head>
 <body data-theme="green">
@@ -211,30 +214,29 @@ body.placing #demoBtn{visibility:hidden}
 
   <!-- Landing: plant a new tree -->
   <section id="landing" hidden>
-    <div class="demo-note" data-demo hidden>🧪 Demo mode: trees live only in this browser. <button aria-label="Hide">×</button></div>
-    <div class="kicker" id="kicker"></div>
+    <div class="demo-note" data-demo hidden>🧪 Demo mode <button class="demo-open">Try every feature</button><button class="demo-x" aria-label="Hide">×</button></div>
+    <div class="top home"><div class="kicker" id="kicker"></div><span class="music-slot"><button id="musicBtn" aria-label="Toggle music">🔇</button></span></div>
     <h1 class="title">My Little <b>Tree</b></h1>
     <p class="sub">Plant a tree, let your friends hang secret wishes on it. Every letter opens on Christmas Day 🎁</p>
     <div class="stage" id="landingStage"></div>
     <div class="card">
       <label class="lb" for="nick">Your nickname</label>
       <input class="in" id="nick" maxlength="16" placeholder="e.g. Island" autocomplete="off">
-      <label class="lb">Pick your tree</label>
+      <label class="lb">Pick your tree · <span id="pickName"></span></label>
       <div class="swatches" id="swatches"></div>
       <button class="cta" id="plantBtn">Plant my tree 🌱</button>
       <button class="cta ghost" id="backBtn" hidden>Back to my tree 🌲</button>
     </div>
-    <p class="foot">No sign-up · no tracking · made with ♡</p>
   </section>
 
   <!-- Tree view (owner or guest) -->
   <section id="treeView" hidden>
-    <div class="demo-note" data-demo hidden>🧪 Demo mode: trees live only in this browser. <button aria-label="Hide">×</button></div>
+    <div class="demo-note" data-demo hidden>🧪 Demo mode <button class="demo-open">Try every feature</button><button class="demo-x" aria-label="Hide">×</button></div>
     <header class="top">
       <h1 class="title" id="treeTitle"></h1>
-      <button class="icon-btn" id="menuBtn" aria-label="Menu">
+      <div class="hdr-btns"><span class="music-slot"></span><button class="icon-btn" id="menuBtn" aria-label="Menu">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+      </button></div>
     </header>
     <div class="pills"><div class="pill" id="countPill"></div><div class="pill" id="dayPill"></div><div class="pill link" id="forestPill" hidden></div></div>
     <div class="stage-wrap">
@@ -256,8 +258,7 @@ body.placing #demoBtn{visibility:hidden}
 <div class="overlay" id="sheetOv"><div class="sheet" id="sheet"></div></div>
 <div class="overlay center" id="letterOv"></div>
 <div id="toast"></div>
-<button id="musicBtn" aria-label="Toggle music">🔇</button>
-<button id="demoBtn" hidden>🧪 Try every feature</button>
+
 
 <script>
 /* =========================================================
@@ -368,7 +369,7 @@ function trackVisit(page){
 /* =========================================================
    Art: hand-painted PNG/WebP assets
    ========================================================= */
-const COLORS = ['blue','pink','green','lavender'];
+const COLORS = ['green','blue','pink','lavender'];
 const TREE_NAMES = {blue:'Misty Blue', pink:'Sakura Pink', green:'Pine Green', lavender:'Lavender'};
 // Each tree color has its own 6 ornaments, painted to match it
 const SETS = {
@@ -415,7 +416,21 @@ const S = {tree:null, key:null, page:0, messages:null, justAdded:null, pick:'gre
 
 function setTheme(c){ document.body.dataset.theme = c; }
 function showView(id){ ['loading','landing','treeView'].forEach(v => $('#' + v).hidden = v !== id);
-  if(id !== 'landing') $('#landingStage').innerHTML = ''; if(id !== 'treeView') $('#treeStage').innerHTML = ''; window.scrollTo(0, 0); }
+  if(id !== 'landing') $('#landingStage').innerHTML = ''; if(id !== 'treeView') $('#treeStage').innerHTML = '';
+  const slot = id === 'loading' ? null : $('#' + id + ' .music-slot'); if(slot) slot.appendChild($('#musicBtn'));
+  window.scrollTo(0, 0); requestAnimationFrame(fitStage); }
+// Size the tree so the whole page fits on one phone screen
+function fitStage(){
+  const view = ['landing','treeView'].map(v => $('#' + v)).find(v => !v.hidden); if(!view) return;
+  const st = view.querySelector('.stage'), app = $('#app'), cs = getComputedStyle(app);
+  const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const other = view.offsetHeight - st.offsetHeight;
+  const byWidth = (st.parentElement.clientWidth || app.clientWidth) * 1312/748;
+  const h = Math.max(view.id === 'landing' ? 150 : 220, Math.min(window.innerHeight - other - pad - 4, byWidth, 640));
+  st.style.height = Math.round(h) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(fitStage));
+try{ document.fonts.ready.then(() => fitStage()); }catch(e){}
 function shareLink(){ return `${location.origin}${location.pathname}?t=${S.tree.id}`; }
 function secretLink(){ return `${shareLink()}&k=${S.key}`; }
 function setURL(u){ try{ history.replaceState(null, '', u); }catch(e){} }
@@ -437,7 +452,8 @@ function showLanding(){
   setTheme(S.pick); showView('landing');
   $('#kicker').textContent = `✨ Christmas ${new Date().getFullYear()} ✨`;
   $('#landingStage').innerHTML = `<img class="tree" src="${treeSrc(S.pick)}" alt="${TREE_NAMES[S.pick]} tree">`;
-  $('#swatches').innerHTML = COLORS.map(c => `<button class="sw ${c === S.pick ? 'sel' : ''}" data-c="${c}"><img src="${treeSrc(c)}" alt="">${TREE_NAMES[c]}</button>`).join('');
+  $('#swatches').innerHTML = COLORS.map(c => `<button class="sw ${c === S.pick ? 'sel' : ''}" data-c="${c}" aria-label="${TREE_NAMES[c]}" title="${TREE_NAMES[c]}"><img src="${treeSrc(c)}" alt=""></button>`).join('');
+  $('#pickName').textContent = TREE_NAMES[S.pick];
   const mine = Object.entries(myTrees());
   $('#backBtn').hidden = !mine.length;
   $('#nick').value = $('#nick').value || store.get('sut_name', '');
@@ -446,6 +462,7 @@ $('#swatches').addEventListener('click', e => {
   const b = e.target.closest('.sw'); if(!b) return;
   S.pick = b.dataset.c; setTheme(S.pick);
   document.querySelectorAll('.sw').forEach(x => x.classList.toggle('sel', x === b));
+  $('#pickName').textContent = TREE_NAMES[S.pick];
   $('#landingStage').innerHTML = `<img class="tree" src="${treeSrc(S.pick)}" alt="${TREE_NAMES[S.pick]} tree">`;
 });
 $('#nick').addEventListener('keydown', e => { if(e.key === 'Enter') $('#plantBtn').click(); });
@@ -501,7 +518,7 @@ function renderTree(){
   } else {
     if(S.hung){ main.textContent = 'Plant my own tree 🌱'; sub.hidden = false; sub.textContent = 'Hang another wish ✨'; }
     else { main.textContent = `Hang a wish on ${t.nickname}’s tree ✨`; sub.hidden = false; sub.textContent = 'Plant my own tree 🌱'; }
-  }
+  }  requestAnimationFrame(fitStage);
 }
 
 function renderStage(){
@@ -518,6 +535,7 @@ function renderStage(){
   // when letters fill one tree, they continue on the next one: say so up top
   const fp = $('#forestPill'); fp.hidden = n < 2;
   fp.innerHTML = `🌲 <b>${n}</b> trees · swipe ›`;
+  requestAnimationFrame(fitStage);
 }
 function goPage(d){
   const n = pages(), p = S.page + d; if(p < 0 || p >= n || S.place) return;
@@ -610,6 +628,7 @@ function openMenu(){
     if(t.unlocked && t.count) items.push(['letters','🎁 Open my letters']);
   } else items.push(['decorate',`✨ Hang a wish on ${esc(t.nickname)}’s tree`]);
   items.push(['music', music.on ? '🔇 Turn music off' : '🎵 Turn music on'], ['new','🌱 Plant a new tree']);
+  if(!LIVE) items.push(['demoPanel','🧪 Try every feature (demo)']);
   openSheet(`<h2>${esc(t.nickname)}’s Tree</h2><div class="menu-list">${items.map(([a, l]) => `<button data-act="${a}">${l}</button>`).join('')}</div>`);
 }
 $('#menuBtn').onclick = openMenu;
@@ -650,6 +669,7 @@ $('#sheet').addEventListener('click', async e => {
   else if(act === 'letters'){ if(await ensureMessages()) showEnvelope(0); }
   else if(act === 'decorate') openDecorate();
   else if(act === 'music') music.toggle();
+  else if(act === 'demoPanel') openDemo();
   else if(act === 'new'){ setURL(location.pathname); S.pick = S.tree.color; showLanding(); }
   else if(act === 'seed') seedDemo();
   else if(act === 'xmas'){ PREVIEW_XMAS = !PREVIEW_XMAS; toast(PREVIEW_XMAS ? 'It\'s Christmas Day! 🎁 (preview)' : 'Back to normal days'); openTree(S.tree.id, S.key); }
@@ -802,8 +822,6 @@ async function runDemo(a){
     PREVIEW_XMAS = false; S.tree = null; setURL(location.pathname); showLanding(); toast('Demo reset 🧹'); return;
   }
 }
-$('#demoBtn').onclick = openDemo;
-$('#demoBtn').hidden = LIVE;
 
 /* ----- Envelope + letter ----- */
 const letterOv = $('#letterOv');
@@ -983,7 +1001,8 @@ function roundRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo
 /* ----- Boot ----- */
 document.querySelectorAll('[data-demo]').forEach(el => {
   el.hidden = LIVE || store.get('sut_hide_demo', false);
-  el.querySelector('button').onclick = () => { store.set('sut_hide_demo', true); document.querySelectorAll('[data-demo]').forEach(x => x.hidden = true); };
+  el.querySelector('.demo-open').onclick = openDemo;
+  el.querySelector('.demo-x').onclick = () => { store.set('sut_hide_demo', true); document.querySelectorAll('[data-demo]').forEach(x => x.hidden = true); fitStage(); };
 });
 startSnow();
 (async function init(){
