@@ -10,10 +10,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Secrets Under the Tree 🎄 Someone planted a tree for you">
 <meta property="og:description" content="Hang a secret wish on it. Every letter opens on Christmas Day 🎁">
-<meta property="og:image" content="https://yike-shi.github.io/secret-tree/assets/og.jpg">
+<meta property="og:image" content="https://mylittletree.christmass.workers.dev/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://yike-shi.github.io/secret-tree/">
+<meta property="og:url" content="https://mylittletree.christmass.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c9dfd1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -434,11 +434,14 @@ function fitStage(){
 // Keep the smallest height seen for the current width, so the layout doesn't jump around.
 let fitW = 0, fitH = 0;
 function stableHeight(){
-  const w = innerWidth, h = innerHeight;
-  if(w !== fitW){ fitW = w; fitH = h; } else fitH = Math.min(fitH || h, h);
+  // Ignore keyboard-driven resizes while typing; otherwise use the layout viewport height
+  const ae = document.activeElement, typing = ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName);
+  if(typing && fitH && innerWidth === fitW) return fitH;
+  fitW = innerWidth; fitH = document.documentElement.clientHeight || innerHeight;
   return fitH;
 }
 addEventListener('resize', () => { const bh = fitH, bw = fitW; stableHeight(); if(fitH !== bh || fitW !== bw) requestAnimationFrame(fitStage); });
+addEventListener('focusout', () => setTimeout(() => { stableHeight(); fitStage(); }, 350));
 try{ document.fonts.ready.then(() => fitStage()); }catch(e){}
 function shareLink(){ return `${location.origin}${location.pathname}?t=${S.tree.id}`; }
 function secretLink(){ return `${shareLink()}&k=${S.key}`; }
@@ -623,9 +626,9 @@ function showPlanted(){
   openSheet(`<h2>Your tree is planted! 🌱</h2>
     <p class="hint">Send this link to friends so they can hang wishes on it:</p>
     <div class="linkbox"><code>${esc(shareLink())}</code><button data-act="copyShare">Copy</button></div>
-    <label class="lb" style="margin-top:18px">🔑 Your secret key link</label>
+    <label class="lb" style="margin-top:18px">🔑 Your private link (just for you)</label>
     <div class="linkbox"><code>${esc(secretLink())}</code><button data-act="copySecret">Copy</button></div>
-    <p class="warn">Save this one somewhere safe (notes app, DM to yourself). It's the only way to open your letters on another phone or browser. Don't share it!</p>
+    <p class="warn">Save it in your notes. Use it to open your tree on any phone or browser on Christmas. Keep it to yourself 🤫</p>
     <button class="cta" data-act="close">See my tree ✨</button>`);
 }
 
@@ -633,10 +636,8 @@ function openMenu(){
   const t = S.tree, owner = t.is_owner;
   const items = [];
   if(owner){
-    items.push(['invite','💌 Invite friends'], ['card','🖼️ Make a share card'], ['copySecret','🔑 Copy my secret key link']);
-    if(t.unlocked && t.count) items.push(['letters','🎁 Open my letters']);
-  } else items.push(['decorate',`✨ Hang a wish on ${esc(t.nickname)}’s tree`]);
-  items.push(['music', music.on ? '🔇 Turn music off' : '🎵 Turn music on'], ['new','🌱 Plant a new tree']);
+    items.push(['invite','💌 Invite friends'], ['card','🖼️ Make a share card'], ['copySecret','🔑 Copy my private link']);
+  } else items.push(['decorate',`✨ Hang a wish on ${esc(t.nickname)}’s tree`], ['new','🌱 Plant my own tree']);
   if(!LIVE) items.push(['demoPanel','🧪 Try every feature (demo)']);
   openSheet(`<h2>${esc(t.nickname)}’s Tree</h2><div class="menu-list">${items.map(([a, l]) => `<button data-act="${a}">${l}</button>`).join('')}</div>`);
 }
@@ -666,7 +667,7 @@ $('#sheet').addEventListener('click', async e => {
   const act = b.dataset.act;
   if(act === 'close'){ closeSheet(); return; }
   if(act === 'copyShare') return copy(shareLink(), 'Invite link copied 💌');
-  if(act === 'copySecret') return copy(secretLink(), 'Secret link copied. Keep it safe 🔑');
+  if(act === 'copySecret') return copy(secretLink(), 'Private link copied. Keep it to yourself 🤫');
   if(act === 'place') return startPlacing();
   if(act === 'plantOwn') return goPlant();
   if(act === 'cardShare') return shareCardFile();
