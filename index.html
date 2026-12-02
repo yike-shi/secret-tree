@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="green">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secrets Under the Tree 🎄</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎄%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Plant a Christmas tree and let your friends hang secret letters on it. Every letter stays sealed until Christmas Day.">
@@ -26,16 +26,17 @@
   --hand:'Delius','ZCOOL XiaoWei','PingFang SC',cursive;
   --o:#4b3a34;
 }
-body[data-theme="blue"]    {--bg1:#b7c4ea;--bg2:#e7ebf7;--ink:#2f4f93;--ink2:#5a6378;--accent:#6d8fd0;--soft:#e2e8f6;--env:#cfdcf4;--env2:#b6c8ee}
-body[data-theme="green"]   {--bg1:#c9dfd1;--bg2:#f0f5f1;--ink:#2f6a50;--ink2:#5d6b62;--accent:#4f8f6c;--soft:#e2eee5;--env:#d9eadf;--env2:#c0dacb}
-body[data-theme="pink"]    {--bg1:#f3c8d5;--bg2:#fcf0f3;--ink:#c25279;--ink2:#7a5e66;--accent:#e0789b;--soft:#fbe4eb;--env:#fad8e3;--env2:#f3c0d0}
-body[data-theme="lavender"]{--bg1:#d3c9f0;--bg2:#f2effa;--ink:#6553b0;--ink2:#6b6482;--accent:#8c79d6;--soft:#ece6fa;--env:#e2daf7;--env2:#cfc3f0}
+[data-theme="blue"]    {--bg1:#b7c4ea;--bg2:#e7ebf7;--ink:#2f4f93;--ink2:#5a6378;--accent:#6d8fd0;--soft:#e2e8f6;--env:#cfdcf4;--env2:#b6c8ee}
+[data-theme="green"]   {--bg1:#c9dfd1;--bg2:#f0f5f1;--ink:#2f6a50;--ink2:#5d6b62;--accent:#4f8f6c;--soft:#e2eee5;--env:#d9eadf;--env2:#c0dacb}
+[data-theme="pink"]    {--bg1:#f3c8d5;--bg2:#fcf0f3;--ink:#c25279;--ink2:#7a5e66;--accent:#e0789b;--soft:#fbe4eb;--env:#fad8e3;--env2:#f3c0d0}
+[data-theme="lavender"]{--bg1:#d3c9f0;--bg2:#f2effa;--ink:#6553b0;--ink2:#6b6482;--accent:#8c79d6;--soft:#ece6fa;--env:#e2daf7;--env2:#cfc3f0}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
+html{background:var(--bg2);overscroll-behavior-y:none}
 body{
   font-family:var(--font);color:var(--ink2);
-  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 42%,var(--bg2) 100%) fixed;
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 42%,var(--bg2) 100%);overscroll-behavior-y:none;
   min-height:100vh;min-height:100dvh;overflow-x:hidden;
 }
 button{font-family:inherit}
@@ -414,7 +415,7 @@ function ornNode(o, j, color, cls = '', delay = 0){
    ========================================================= */
 const S = {tree:null, key:null, page:0, messages:null, justAdded:null, pick:'green', orn:null, letterIdx:0};
 
-function setTheme(c){ document.body.dataset.theme = c; }
+function setTheme(c){ document.documentElement.dataset.theme = c; document.body.dataset.theme = c; }
 function showView(id){ ['loading','landing','treeView'].forEach(v => $('#' + v).hidden = v !== id);
   if(id !== 'landing') $('#landingStage').innerHTML = ''; if(id !== 'treeView') $('#treeStage').innerHTML = '';
   const slot = id === 'loading' ? null : $('#' + id + ' .music-slot'); if(slot) slot.appendChild($('#musicBtn'));
@@ -426,10 +427,18 @@ function fitStage(){
   const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
   const other = view.offsetHeight - st.offsetHeight;
   const byWidth = (st.parentElement.clientWidth || app.clientWidth) * 1312/748;
-  const h = Math.max(view.id === 'landing' ? 150 : 220, Math.min(window.innerHeight - other - pad - 4, byWidth, 640));
+  const h = Math.max(view.id === 'landing' ? 150 : 220, Math.min(stableHeight() - other - pad - 4, byWidth, 640));
   st.style.height = Math.round(h) + 'px';
 }
-addEventListener('resize', () => requestAnimationFrame(fitStage));
+// Phone browsers grow/shrink the window when their address bar slides away while scrolling.
+// Keep the smallest height seen for the current width, so the layout doesn't jump around.
+let fitW = 0, fitH = 0;
+function stableHeight(){
+  const w = innerWidth, h = innerHeight;
+  if(w !== fitW){ fitW = w; fitH = h; } else fitH = Math.min(fitH || h, h);
+  return fitH;
+}
+addEventListener('resize', () => { const bh = fitH, bw = fitW; stableHeight(); if(fitH !== bh || fitW !== bw) requestAnimationFrame(fitStage); });
 try{ document.fonts.ready.then(() => fitStage()); }catch(e){}
 function shareLink(){ return `${location.origin}${location.pathname}?t=${S.tree.id}`; }
 function secretLink(){ return `${shareLink()}&k=${S.key}`; }
