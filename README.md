@@ -35,10 +35,10 @@ On the live site, open `…/?demo=1` to get demo mode back (handy for filming); 
 
 > Never put the `service_role` / secret key in the page.
 
-### 2. GitHub Pages (hosting)
-1. Push `index.html` and the `assets/` folder to a public repo, e.g. `yike-shi/secret-tree`.
-2. Repo **Settings → Pages → Deploy from a branch → main / root**.
-3. Your site will be at `https://yike-shi.github.io/secret-tree/`.
+### 2. Cloudflare Workers (hosting)
+1. In the Cloudflare dashboard: **Workers & Pages → Create → upload your static files**, and drop in the folder with `index.html` and `assets/`.
+2. Every update: **Deploy a new version** and upload the **whole folder** again.
+3. Live site: [mylittletree.christmass.workers.dev](https://mylittletree.christmass.workers.dev/)
 
 ## How it works
 
